@@ -1,0 +1,175 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>authi.me | sync. synchronization guide</title>
+    <meta name="description" content="Sync your 2FA codes between Android, Windows and your browser with no account, email or phone number. End-to-end encrypted, can run on your own server.">
+    <meta name="keywords" content="2fa sync, authenticator sync, sync without account, totp sync, authenticator windows android, end to end encrypted">
+    <link rel="canonical" href="https://authi.me/sync">
+    <meta name="author" content="cherepets">
+    <meta name="robots" content="index,follow">
+    <meta property="og:title" content="authi.me | sync. synchronization guide">
+    <meta property="og:description" content="Sync your 2FA codes between Android, Windows and your browser. No account, end-to-end encrypted.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://authi.me/icons/twitter.png">
+    <meta property="og:url" content="https://authi.me/sync">
+    <meta property="og:site_name" content="authi.me">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="authi.me | sync. synchronization guide">
+    <meta name="twitter:description" content="Sync your 2FA codes between Android, Windows and your browser. No account, end-to-end encrypted.">
+    <meta name="twitter:image" content="https://authi.me/icons/twitter.png">
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "HowTo",
+            "name": "How to sync 2FA codes between devices with Authi",
+            "description": "Sync Authi between Android, Windows and browser extensions without an account.",
+            "url": "https://authi.me/sync",
+            "totalTime": "PT2M",
+            "tool": [
+                { "@type": "HowToTool", "name": "Authi on two or more devices" }
+            ],
+            "step": [
+                {
+                    "@type": "HowToStep",
+                    "position": 1,
+                    "name": "Upload from your main device",
+                    "text": "On your main device open Settings, turn on Sync across devices, then tap Upload. Your codes are encrypted and uploaded."
+                },
+                {
+                    "@type": "HowToStep",
+                    "position": 2,
+                    "name": "Show a code",
+                    "text": "On the same device tap Show QR code, or tap Copy to clipboard and send the text to your other device. The code works once and expires in 3 minutes."
+                },
+                {
+                    "@type": "HowToStep",
+                    "position": 3,
+                    "name": "Connect another device",
+                    "text": "On another device turn on Sync across devices, tap Download, then Scan QR code or Paste from clipboard. Your devices now stay in sync."
+                }
+            ]
+        }
+    </script>
+    <link rel="preload" href="fonts/KantumruyPro.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/OpenSans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/PoiretOne.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="phosphor/Phosphor-Duotone.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="phosphor/subset.css" />
+    <link rel="stylesheet" href="styles/colors.css" />
+    <link rel="stylesheet" href="styles/fonts.css" />
+    <link rel="stylesheet" href="styles/common.css" />
+    <link rel="stylesheet" href="styles/index.css" />
+    <link rel="stylesheet" href="styles/cards.css" />
+    <link rel="apple-touch-icon" sizes="128x128" href="/icons/icon128x128.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/icons/icon16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon32x32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/icons/icon48x48.png">
+    <link rel="icon" type="image/png" sizes="128x128" href="/icons/icon128x128.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark light">
+    <meta name="darkreader-lock">
+    <noscript>
+        <style>
+            body {
+                visibility: visible !important;
+            }
+        </style>
+    </noscript>
+</head>
+<body style="visibility: hidden;">
+    <script src="js/code.js" type="module"></script>
+    <header>
+        <div class="header">
+            <a href="/" class="header-left button">
+                <img class="header-icon" title="Home" src="images/appicon.webp" alt="Authi app icon" />
+                <h1>authi.me</h1>
+            </a>
+            <a href="/download" class="download-button-header download-button button">
+                <p class="download-button-header-title-full">DOWNLOAD</p>
+                <p class="download-button-header-title-compact">GET</p>
+            </a>
+        </div>
+    </header>
+
+    <main id="main">
+        <div class="card">
+            <h2>No sign-up<br />sync</h2>
+            <ul class="card-content">
+                <li>
+                    <i class="ph-duotone ph-ghost"></i>&nbsp;We keep your codes synchronized between devices without any accounts.
+                </li>
+                <li>
+                    <i class="ph-duotone ph-arrows-clockwise"></i>&nbsp;It's achieved by offline exchange of a secret single-use code.
+                </li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>End to end<br /> encryption</h2>
+            <ul class="card-content">
+                <li>
+                    <i class="ph-duotone ph-lock-key"></i>&nbsp;Your codes are encrypted on your device before they are uploaded.
+                </li>
+                <li>
+                    <i class="ph-duotone ph-key"></i>&nbsp;The key that unlocks them never goes to the server.
+                </li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>Step 1 of 3</h2>
+            <ul class="card-content">
+                <li>
+                    On your main device open <b>Settings</b> and turn on <b>Sync across devices</b>.
+                    Then tap <b>Upload</b>.
+                </li>
+                <li>
+                    Your codes are now encrypted and uploaded to the cloud.
+                </li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>Step 2 of 3</h2>
+            <ul class="card-content">
+                <li>
+                    On the same device tap <b>Show QR code</b> <i>or</i> tap <b>Copy to clipboard</b> and send the text to your other device.
+                </li>
+                <li>
+                    <i class="ph-duotone ph-timer"></i>&nbsp;The code works once and expires in 3&nbsp;minutes.
+                </li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>Step 3 of 3</h2>
+            <ul class="card-content">
+                <li>
+                    On another device turn on <b>Sync across devices</b>, tap <b>Download</b>,
+                    then <b>Scan QR code</b> or <b>Paste from clipboard</b>.
+                </li>
+                <li>
+                    <i class="ph-duotone ph-check-circle"></i>&nbsp;Done! Your devices now stay in sync.
+                </li>
+            </ul>
+        </div>
+
+        <!-- TODO: link to /selfhost -->
+        <div class="card">
+            <h2>Selfhosting</h2>
+            <ul class="card-content">
+                <li>
+                    Don't trust our servers?
+                    You can run your own!
+                </li>
+                <li>
+                    Choose <b>Selfhosted</b> under <b>Sync server</b> during upload.
+                </li>
+                <li>
+                    <a href="https://github.com/cherepets/authi.me/wiki/Selfhosting-guide" target="_blank" rel="noopener">Selfhosting guide&nbsp;<i class="ph-duotone ph-arrow-square-out"></i></a>
+                </li>
+            </ul>
+        </div>
+    </main>
+</body>
+</html>

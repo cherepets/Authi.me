@@ -179,3 +179,63 @@
         content: "\e4f3";
         margin-left: -1em;
     }
+
+    .ph-duotone.ph-arrow-square-out:before {
+        content: "\e5de";
+        opacity: 0.2;
+    }
+
+    .ph-duotone.ph-arrow-square-out:after {
+        content: "\e5df";
+        margin-left: -1em;
+    }
+
+    .ph-duotone.ph-arrows-clockwise:before {
+        content: "\e094";
+        opacity: 0.2;
+    }
+
+    .ph-duotone.ph-arrows-clockwise:after {
+        content: "\e095";
+        margin-left: -1em;
+    }
+
+    .ph-duotone.ph-check-circle:before {
+        content: "\e184";
+        opacity: 0.2;
+    }
+
+    .ph-duotone.ph-check-circle:after {
+        content: "\e185";
+        margin-left: -1em;
+    }
+
+    .ph-duotone.ph-key:before {
+        content: "\e2d6";
+        opacity: 0.2;
+    }
+
+    .ph-duotone.ph-key:after {
+        content: "\e2d7";
+        margin-left: -1em;
+    }
+
+    .ph-duotone.ph-lock-key:before {
+        content: "\e2fe";
+        opacity: 0.2;
+    }
+
+    .ph-duotone.ph-lock-key:after {
+        content: "\e2ff";
+        margin-left: -1em;
+    }
+
+    .ph-duotone.ph-timer:before {
+        content: "\e492";
+        opacity: 0.2;
+    }
+
+    .ph-duotone.ph-timer:after {
+        content: "\e493";
+        margin-left: -1em;
+    }
