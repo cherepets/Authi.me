@@ -65,16 +65,11 @@
 		<Manifest Include="$(ApplicationManifest)" />
 	</ItemGroup>
 
-	<ItemGroup Condition="'$(Configuration)'=='Debug'">
-		<AppxManifest Remove="Package.appxmanifest" />
-		<AppxManifest Include="Package.Beta.appxmanifest" />
+	<ItemGroup Condition="'$(Configuration)' == 'Release'">
+		<TrimmerRootAssembly Include="Microsoft.WinUI" />
+		<TrimmerRootAssembly Include="WinRT.Runtime" />
 	</ItemGroup>
-
-	<!--
-    Defining the "Msix" ProjectCapability here allows the Single-project MSIX Packaging
-    Tools extension to be activated for this project even if the Windows App SDK Nuget
-    package has not yet been restored.
-  -->
+	
 	<ItemGroup Condition="'$(DisableMsixProjectCapabilityAddedByProject)'!='true' and '$(EnableMsixTooling)'=='true'">
 		<ProjectCapability Include="Msix" />
 	</ItemGroup>
@@ -319,7 +314,8 @@
 	<PropertyGroup>
 		<WindowsAppSDKSelfContained>False</WindowsAppSDKSelfContained>
 		<PublishReadyToRun>False</PublishReadyToRun>
-		<PublishTrimmed>False</PublishTrimmed>
+		<PublishTrimmed Condition="'$(Configuration)' == 'Release'">true</PublishTrimmed>
+		<TrimMode Condition="'$(Configuration)' == 'Release'">partial</TrimMode>
 		<GenerateTemporaryStoreCertificate>True</GenerateTemporaryStoreCertificate>
 		<GenerateAppInstallerFile>False</GenerateAppInstallerFile>
 		<AppxPackageSigningEnabled>False</AppxPackageSigningEnabled>
