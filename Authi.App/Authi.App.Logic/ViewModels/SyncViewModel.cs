@@ -13,7 +13,6 @@ namespace Authi.App.Logic.ViewModels
     public enum SyncStatus
     {
         NotSynced,
-        Offline,
         Syncing,
         Synced,
         Error
@@ -33,7 +32,13 @@ namespace Authi.App.Logic.ViewModels
         public SyncStatus Status
         {
             get => Get<SyncStatus>();
-            private set => Set(value);
+            private set
+            {
+                if (!_isDisposed)
+                {
+                    Set(value);
+                }
+            }
         }
 
         internal Exception? SyncError { get; private set; }
@@ -61,7 +66,7 @@ namespace Authi.App.Logic.ViewModels
         private async void InitAsync()
         {
             var isConnected = await Services.CloudCredentialStorage.IsConnectedAsync();
-            Status = isConnected ? SyncStatus.Offline : SyncStatus.NotSynced;
+            Status = isConnected ? SyncStatus.Syncing : SyncStatus.NotSynced;
 
             Services.Messenger.SyncNow.Subscribe += OnSyncNowRequested;
             Services.Messenger.BackupExportInitiate.Subscribe += OnExportInitiated;
@@ -163,6 +168,10 @@ namespace Authi.App.Logic.ViewModels
         private async Task OnCredentialIncomingAsync(Credential cloudCredential)
         {
             await Services.LocalCredentialStorage.InsertAsync(cloudCredential);
+            if (_isDisposed)
+            {
+                return;
+            }
             _credentials.Add(new CredentialViewModel(cloudCredential));
         }
 
@@ -183,6 +192,10 @@ namespace Authi.App.Logic.ViewModels
                 cloudCredential.LocalId = localCredential.LocalId;
                 cloudCredential.MapPropertiesTo(localCredential);
                 await Services.LocalCredentialStorage.UpdateAsync(localCredential);
+                if (_isDisposed)
+                {
+                    return;
+                }
                 var vm = _credentials.First(x => x.Model.LocalId == localCredential.LocalId);
                 vm.UpdateModel(localCredential);
             }
@@ -193,6 +206,10 @@ namespace Authi.App.Logic.ViewModels
             if (localCredential.CloudId != null)
             {
                 await Services.LocalCredentialStorage.DeleteAsync(localCredential);
+                if (_isDisposed)
+                {
+                    return;
+                }
                 var vm = _credentials.First(x => x.Model.LocalId == localCredential.LocalId);
                 _credentials.Remove(vm);
             }
@@ -206,6 +223,10 @@ namespace Authi.App.Logic.ViewModels
         private async Task LoadFromLocalDb()
         {
             var credentials = await Services.LocalCredentialStorage.GetAllAsync();
+            if (_isDisposed)
+            {
+                return;
+            }
             foreach (var dto in credentials)
             {
                 _credentials.Add(new CredentialViewModel(dto));
@@ -215,7 +236,7 @@ namespace Authi.App.Logic.ViewModels
         private async void OnSyncNowRequested(object? sender, EventArgs e)
         {
             var isConnected = await Services.CloudCredentialStorage.IsConnectedAsync();
-            Status = isConnected ? SyncStatus.Offline : SyncStatus.NotSynced;
+            Status = isConnected ? SyncStatus.Syncing : SyncStatus.NotSynced;
             _syncDelayCancellation?.Cancel(true);
         }
 
@@ -265,6 +286,7 @@ namespace Authi.App.Logic.ViewModels
         public void Dispose()
         {
             _isDisposed = true;
+            _syncDelayCancellation?.Cancel();
 
             Services.Messenger.SyncNow.Subscribe -= OnSyncNowRequested;
             Services.Messenger.BackupExportInitiate.Subscribe -= OnExportInitiated;
