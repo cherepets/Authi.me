@@ -11,8 +11,7 @@ namespace Authi.App.WinUI.Converters
             this["Inverse"] = new InverseConverter();
             this["StringIsNotNullOrEmptyToBool"] = new StringIsNotNullOrEmptyToBoolConverter();
             this["StringIsNotNullOrEmptyToVisibility"] = new StringIsNotNullOrEmptyToVisibilityConverter();
-            this["SyncStatusToColor"] = new SyncStatusToColorConverter();
-            this["SyncStatusToTitle"] = new SyncStatusToTitleConverter();
+            this["SyncStatusToIcon"] = new SyncStatusToIconConverter();
         }
     }
 }

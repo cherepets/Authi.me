@@ -71,11 +71,5 @@
   "Settings.GetAppPostfix": " on other devices",
   "Settings.GetAppLinkUrl": "https://authi.me/download",
   "Settings.GetAppLinkTitle": "authi.me",
-  "Settings.GetAppLinkCaption": "Get on other devices",
-
-  "SyncStatus.NotSynced": "not synced",
-  "SyncStatus.Offline": "offline",
-  "SyncStatus.Syncing": "syncing...",
-  "SyncStatus.Synced": "synced",
-  "SyncStatus.Error": "sync error!"
+  "Settings.GetAppLinkCaption": "Get on other devices"
 }

@@ -84,12 +84,4 @@ namespace Authi.App.Logic.Localization
         public const string PageTitle = "Settings";
         public const string UnsavedChanges = "There are unsaved changes. Do you want to leave without saving?";
     }
-    public static class SyncStatus
-    {
-        public const string Error = "sync error!";
-        public const string NotSynced = "not synced";
-        public const string Offline = "offline";
-        public const string Synced = "synced";
-        public const string Syncing = "syncing...";
-    }
 }

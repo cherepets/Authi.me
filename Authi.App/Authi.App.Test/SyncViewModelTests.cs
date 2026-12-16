@@ -94,7 +94,7 @@ namespace Authi.App.Test
 
             var syncVM = new SyncViewModel();
 
-            Assert.AreEqual(SyncStatus.Offline, syncVM.Status);
+            Assert.AreEqual(SyncStatus.Syncing, syncVM.Status);
 
             await syncVM.InitializeAsync();
 
@@ -144,7 +144,7 @@ namespace Authi.App.Test
 
             var syncVM = new SyncViewModel();
 
-            Assert.AreEqual(SyncStatus.Offline, syncVM.Status);
+            Assert.AreEqual(SyncStatus.Syncing, syncVM.Status);
 
             await syncVM.InitializeAsync();
 
@@ -186,7 +186,7 @@ namespace Authi.App.Test
 
             var syncVM = new SyncViewModel();
 
-            Assert.AreEqual(SyncStatus.Offline, syncVM.Status);
+            Assert.AreEqual(SyncStatus.Syncing, syncVM.Status);
 
             await syncVM.InitializeAsync();
 
@@ -224,7 +224,7 @@ namespace Authi.App.Test
 
             var syncVM = new SyncViewModel();
 
-            Assert.AreEqual(SyncStatus.Offline, syncVM.Status);
+            Assert.AreEqual(SyncStatus.Syncing, syncVM.Status);
 
             await syncVM.InitializeAsync();
 
@@ -280,7 +280,7 @@ namespace Authi.App.Test
 
             var syncVM = new SyncViewModel();
 
-            Assert.AreEqual(SyncStatus.Offline, syncVM.Status);
+            Assert.AreEqual(SyncStatus.Syncing, syncVM.Status);
 
             await syncVM.InitializeAsync();
 
@@ -346,7 +346,7 @@ namespace Authi.App.Test
 
             var syncVM = new SyncViewModel();
 
-            Assert.AreEqual(SyncStatus.Offline, syncVM.Status);
+            Assert.AreEqual(SyncStatus.Syncing, syncVM.Status);
 
             await syncVM.InitializeAsync();
 
@@ -424,7 +424,7 @@ namespace Authi.App.Test
 
             var syncVM = new SyncViewModel();
 
-            Assert.AreEqual(SyncStatus.Offline, syncVM.Status);
+            Assert.AreEqual(SyncStatus.Syncing, syncVM.Status);
 
             await syncVM.InitializeAsync();
 
@@ -497,7 +497,7 @@ namespace Authi.App.Test
 
             var syncVM = new SyncViewModel();
 
-            Assert.AreEqual(SyncStatus.Offline, syncVM.Status);
+            Assert.AreEqual(SyncStatus.Syncing, syncVM.Status);
 
             await syncVM.InitializeAsync();
 
@@ -556,7 +556,7 @@ namespace Authi.App.Test
 
             var syncVM = new SyncViewModel();
 
-            Assert.AreEqual(SyncStatus.Offline, syncVM.Status);
+            Assert.AreEqual(SyncStatus.Syncing, syncVM.Status);
 
             await syncVM.InitializeAsync();
 

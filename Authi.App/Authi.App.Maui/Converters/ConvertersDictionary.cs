@@ -10,7 +10,7 @@ namespace Authi.App.Maui.Converters
             this["Inverse"] = new InverseConverter();
             this["InverseEnumToBool"] = new InverseEnumToBoolConverter();
             this["StringIsNotNullOrEmptyToBool"] = new StringIsNotNullOrEmptyToBoolConverter();
-            this["SyncStatusToTitle"] = new SyncStatusToTitleConverter();
+            this["SyncStatusToIcon"] = new SyncStatusToIconConverter();
         }
     }
 }
