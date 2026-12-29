@@ -21,7 +21,9 @@ if (Directory.Exists(binDirectory))
     Directory.Delete(binDirectory, true);
 }
 
-var bundleFiles = Directory.GetFiles(rootDirectory);
+var bundleFiles = Directory.GetFiles(rootDirectory)
+    .Where(x => !x.EndsWith(".config", StringComparison.OrdinalIgnoreCase))
+    .ToArray();
 var bundleDirectories = Directory.GetDirectories(rootDirectory);
 
 var platforms = bundleFiles
