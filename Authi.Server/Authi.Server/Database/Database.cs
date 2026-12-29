@@ -39,7 +39,23 @@ namespace Authi.Server.Database
         {
             try
             {
-                await using var connection = new MySqlConnector.MySqlConnection(connectionString);
+                var parsed = new MySqlConnector.MySqlConnectionStringBuilder(connectionString);
+                if (string.IsNullOrWhiteSpace(parsed.Server) ||
+                    parsed.Server.Contains('/') ||
+                    parsed.Server.Contains('\\'))
+                {
+                    return false;
+                }
+
+                var builder = new MySqlConnector.MySqlConnectionStringBuilder
+                {
+                    Server = parsed.Server,
+                    Database = parsed.Database,
+                    UserID = parsed.UserID,
+                    Password = parsed.Password,
+                };
+
+                await using var connection = new MySqlConnector.MySqlConnection(builder.ConnectionString);
                 await connection.OpenAsync();
                 return true;
             }
