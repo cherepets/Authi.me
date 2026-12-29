@@ -1,5 +1,6 @@
 ﻿using System.Collections.Immutable;
 using System.IO.Compression;
+using System.Text.Json;
 
 if (args.Length != 1)
 {
@@ -73,9 +74,16 @@ foreach (var platform in platforms)
         }
     }
 
-    ZipFile.CreateFromDirectory(platformDirectory, platformDirectory + ".zip");
+    var manifestPath = Path.Combine(platformDirectory, "manifest.json");
+    using var manifest = JsonDocument.Parse(File.ReadAllText(manifestPath));
+    var version = manifest.RootElement.GetProperty("version").GetString();
+
+    var archiveFileName = Path.Combine(binDirectory, $"{platform}.{version}.zip");
+    ZipFile.CreateFromDirectory(platformDirectory, archiveFileName);
 
     Directory.Delete(platformDirectory, true);
+
+    Console.WriteLine($"Build complete: {archiveFileName}");
 }
 
 static void CopyDirectory(string sourceDir, string destinationDir, bool recursive)
