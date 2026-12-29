@@ -5,6 +5,7 @@ using Authi.Common.Services;
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using L10n = Authi.App.Logic.Localization;
@@ -361,7 +362,11 @@ namespace Authi.App.Logic.ViewModels
                 return;
             }
 
-            Services.Messenger.BackupImportInitiate.Publish(this, data);
+            var items = data.Split('\n')
+                .Select(x => OtpauthUri.TryParse(x.Trim(), out var otpauth) ? otpauth : null)
+                .OfType<OtpauthUri>()
+                .ToList();
+            Services.Messenger.BackupImportInitiate.Publish(this, items);
         }
 
         public async Task GetApp()

@@ -2,6 +2,7 @@
 using Authi.Common.Client;
 using Authi.Common.Extensions;
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading;
@@ -21,6 +22,7 @@ namespace Authi.App.Logic.ViewModels
     public class SyncViewModel : ViewModelBase, IDisposable
     {
         private readonly ObservableCollection<CredentialViewModel> _credentials = [];
+        private readonly TaskCompletionSource _loadCompletion = new();
 
         private bool _isDisposed;
 
@@ -49,7 +51,14 @@ namespace Authi.App.Logic.ViewModels
 
         internal async Task InitializeAsync()
         {
-            await LoadFromLocalDb();
+            try
+            {
+                await LoadFromLocalDb();
+            }
+            finally
+            {
+                _loadCompletion.TrySetResult();
+            }
             StartSync();
         }
 
@@ -246,29 +255,25 @@ namespace Authi.App.Logic.ViewModels
             Services.Messenger.BackupExportComplete.Publish(this, backup);
         }
 
-        private async void OnImportInitiated(object? sender, string e)
+        private async void OnImportInitiated(object? sender, IReadOnlyList<OtpauthUri> e)
         {
-            var splitted = e.Split('\n').Select(x => x.Trim()).ToArray();
-            var count = 0;
-            foreach (var item in splitted)
+            await _loadCompletion.Task;
+
+            foreach (var otpauth in e)
             {
                 try
                 {
-                    if (OtpauthUri.TryParse(item, out var otpauth))
+                    var dto = new Credential
                     {
-                        var dto = new Credential
-                        {
-                            Title = otpauth.Issuer,
-                            Subtitle = otpauth.Account,
-                            Secret = otpauth.Secret,
-                            Algorithm = otpauth.Algorithm,
-                            Digits = otpauth.Digits,
-                            Period = otpauth.Period
-                        };
-                        await Services.LocalCredentialStorage.InsertAsync(dto);
-                        _credentials.Add(new CredentialViewModel(dto));
-                        count++;
-                    }
+                        Title = otpauth.Issuer,
+                        Subtitle = otpauth.Account,
+                        Secret = otpauth.Secret,
+                        Algorithm = otpauth.Algorithm,
+                        Digits = otpauth.Digits,
+                        Period = otpauth.Period
+                    };
+                    await Services.LocalCredentialStorage.InsertAsync(dto);
+                    _credentials.Add(new CredentialViewModel(dto));
                 }
                 catch (Exception exception)
                 {

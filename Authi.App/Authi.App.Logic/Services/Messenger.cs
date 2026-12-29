@@ -1,6 +1,8 @@
 ﻿using AotServiceProvider;
 using Authi.App.Logic.ViewModels;
+using Authi.Common.Client;
 using System;
+using System.Collections.Generic;
 
 namespace Authi.App.Logic.Services
 {
@@ -15,7 +17,7 @@ namespace Authi.App.Logic.Services
         Channel<CredentialViewModel> DeleteCredential { get; }
         Channel BackupExportInitiate { get; }
         Channel<string> BackupExportComplete { get; }
-        Channel<string> BackupImportInitiate { get; }
+        Channel<IReadOnlyList<OtpauthUri>> BackupImportInitiate { get; }
         Channel BackupImportComplete { get; }
         Channel<string> DeeplinkActivated { get; }
     }
@@ -30,7 +32,7 @@ namespace Authi.App.Logic.Services
         public Channel<CredentialViewModel> DeleteCredential { get; } = new();
         public Channel BackupExportInitiate { get; } = new();
         public Channel<string> BackupExportComplete { get; } = new();
-        public Channel<string> BackupImportInitiate { get; } = new();
+        public Channel<IReadOnlyList<OtpauthUri>> BackupImportInitiate { get; } = new();
         public Channel BackupImportComplete { get; } = new();
         public Channel<string> DeeplinkActivated { get; } = new();
     }

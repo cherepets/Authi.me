@@ -178,6 +178,10 @@ namespace Authi.App.Logic.ViewModels
                     Period = otpauth.Period ?? TotpGenerator.DefaultPeriod,
                 });
             }
+            else if (GoogleMigrationUri.TryParse(e, out var migration))
+            {
+                Services.Messenger.BackupImportInitiate.Publish(this, migration.Items);
+            }
         }
 
         private void ShowContent(ViewModelBase? viewModel)

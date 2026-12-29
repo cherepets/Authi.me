@@ -23,6 +23,9 @@ namespace Authi
         DataScheme = "otpauth",
         DataHost = "*",
         DataPathPrefix = "/")]
+    [IntentFilter([ActionView],
+        Categories = new[] { CategoryDefault, CategoryBrowsable },
+        DataScheme = "otpauth-migration")]
     public partial class MainActivity : MauiAppCompatActivity
     {
         private OnBackPressedCallback? _backPressedCallback;
